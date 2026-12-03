@@ -11,7 +11,7 @@
     "start": "node src/index.js",
     "lint": "eslint src test scripts",
     "test": "node --test test/",
-    "test:ci": "node -e \"require('fs').mkdirSync('reports',{recursive:true})\" && node --test --test-reporter=junit --test-reporter-destination=reports/junit.xml --test-reporter=lcov --test-reporter-destination=coverage/lcov.info test/ test/",
+    "test:ci": "node -e \"['reports','coverage'].forEach(d=>require('fs').mkdirSync(d,{recursive:true}))\" && node --experimental-test-coverage --test --test-reporter=junit --test-reporter-destination=reports/junit.xml --test-reporter=lcov --test-reporter-destination=coverage/lcov.info test/",
     "build": "node scripts/build.js"
   },
   "devDependencies": {
