@@ -30,6 +30,8 @@ pipeline {
         stage('Lint') {
             steps {
                 sh 'npm run lint'
+                // JSON copy of the lint results for SonarQube to import
+                sh 'npm run lint:report'
             }
         }
 

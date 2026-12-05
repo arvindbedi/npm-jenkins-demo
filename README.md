@@ -21,6 +21,21 @@ A tiny Node.js project for practising npm builds in Jenkins (the npm equivalent 
     npm run build
     npm start
 
+## Run SonarQube locally
+
+Generate the reports, then run the scanner (needs Node 20+ and Docker):
+
+    npm run lint:report
+    npm run test:ci
+
+    export SONAR_HOST_URL=http://your-sonarqube:9000
+    export SONAR_TOKEN=your-token
+    docker run --rm --network host -u "$(id -u):$(id -g)" \
+      -e SONAR_HOST_URL -e SONAR_TOKEN -e SONAR_USER_HOME=/tmp/.sonar \
+      -v "$PWD:$PWD" -w "$PWD" sonarsource/sonar-scanner-cli
+
+The repo is mounted at the same path inside the container so that the file paths in the reports still match.
+
 ## Run in Jenkins
 
 1. Install the **NodeJS** plugin (Manage Jenkins -> Plugins).
