@@ -43,7 +43,26 @@ pipeline {
                 }
             }
         }
+        stage('SonarQube Analysis') {
+            environment {
+                // Name must match Manage Jenkins -> Tools -> SonarQube Scanner installations
+                scannerHome = tool 'sonar-scanner'
+            }
+            steps {
+                // Name must match Manage Jenkins -> System -> SonarQube servers
+                withSonarQubeEnv('sonarqube') {
+                    sh "${scannerHome}/bin/sonar-scanner"
+                }
+            }
+        }
 
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
         stage('Build') {
             steps {
                 sh 'npm run build'
