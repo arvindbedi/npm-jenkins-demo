@@ -44,6 +44,12 @@ The repo is mounted at the same path inside the container so that the file paths
 4. New Item -> **Pipeline** -> "Pipeline script from SCM" -> your repo URL, script path `Jenkinsfile`.
 5. Build Now. Check Test Results and the archived `dist/` artifacts.
 
+### Choosing the branch to build
+
+Use **Build with Parameters** and set `BRANCH` (default: `sonartests`). Jenkins may only offer it after the job has run once.
+`BRANCH` selects the code that gets built; the Jenkinsfile itself still comes from the branch configured in the job.
+All branches report to the same SonarQube project.
+
 ## Things to try
 
 - Break a test in `test/math.test.js` and watch the Test stage fail.

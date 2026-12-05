@@ -7,7 +7,13 @@ pipeline {
         nodejs 'node-20'
     }
 
+    parameters {
+        string(name: 'BRANCH', defaultValue: 'sonartests', trim: true, description: 'Git branch to build')
+    }
+
     options {
+        // The Checkout stage fetches the branch chosen in BRANCH instead
+        skipDefaultCheckout()
         timestamps()
         timeout(time: 10, unit: 'MINUTES')
     }
@@ -15,7 +21,12 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                checkout scm
+                echo "Building branch: ${params.BRANCH}"
+                // Reuses the job's repository URL and credentials
+                checkout scmGit(
+                    branches: [[name: "refs/heads/${params.BRANCH}"]],
+                    userRemoteConfigs: scm.userRemoteConfigs
+                )
             }
         }
 
@@ -31,7 +42,8 @@ pipeline {
             steps {
                 sh 'npm run lint'
                 // JSON copy of the lint results for SonarQube to import
-                sh 'npm run lint:report'
+                // --if-present: some branches do not have this script
+                sh 'npm run lint:report --if-present'
             }
         }
 
